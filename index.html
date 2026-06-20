@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day Papa!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffb6c1;
+            --bg-pink: #fff0f5;
+            --text-dark: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffd1dc 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- Floating Hearts Animation --- */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-bubble {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            filter: drop-shadow(0 2px 4px rgba(255, 182, 193, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Page Transitions --- */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .page.hidden {
+            transform: scale(0.95);
+        }
+
+        /* --- Bow Cards --- */
+        .bow-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        .bow-card {
+            aspect-ratio: 1;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 3px dashed var(--primary-pink);
+        }
+
+        .bow-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 182, 193, 0.6);
+        }
+
+        .bow-icon {
+            font-size: 4rem;
+            transition: all 0.3s;
+        }
+
+        .bow-photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(0.5) rotate(-10deg);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bow-card.revealed .bow-icon {
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .bow-card.revealed .bow-photo {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+        
+        .bow-card.revealed {
+            border-style: solid;
+            border-width: 5px;
+        }
+
+        /* --- Letter & Big Heart --- */
+        .letter-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.5);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #ffdde1;
+            backdrop-filter: blur(5px);
+        }
+
+        .heart-mask {
+            width: 250px;
+            height: 250px;
+            margin: 30px auto 10px auto;
+            mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"/></svg>');
+            mask-size: contain;
+            mask-position: center;
+            mask-repeat: no-repeat;
+            -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M462.3 62.6C407.5 15.9 326 24.3 275.7 76.2L256 96.5l-19.7-20.3C186.1 24.3 104.5 15.9 49.7 62.6c-62.8 53.6-66.1 149.8-9.9 207.9l193.5 199.8c12.5 12.9 32.8 12.9 45.3 0l193.5-199.8c56.3-58.1 53-154.3-9.8-207.9z"/></svg>');
+            -webkit-mask-size: contain;
+            -webkit-mask-position: center;
+            -webkit-mask-repeat: no-repeat;
+            background-color: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .heart-mask img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Custom Button --- */
+        .magic-btn {
+            background: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #d81b60;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(255, 154, 158, 0.6);
+        }
+        
+        .magic-btn:active {
+            transform: translateY(1px);
+        }
+
+        #next-btn-container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+            margin-top: 30px;
+        }
+
+        #next-btn-container.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- Page 1: Landing Page -->
+    <div id="page1" class="page active">
+        <h1 class="title-font text-5xl md:text-6xl text-center text-pink-500 mb-10 drop-shadow-md px-4 leading-tight">
+            Happy father's day<br>papa ❤️
+        </h1>
+        <button class="magic-btn mt-5" onclick="goToPage('page2')">
+            Let's start the magic ✨
+        </button>
+    </div>
+
+    <!-- Page 2: Pookie Bows Gallery -->
+    <div id="page2" class="page hidden">
+        <h2 class="title-font text-4xl text-pink-500 mb-2 text-center">Tap the pookie bows 🎀</h2>
+        <p class="text-sm text-pink-400 mb-6 text-center">Click them to reveal the memories!</p>
+        
+        <div class="bow-grid">
+            <!-- Bow 1 -->
+            <div class="bow-card" onclick="revealPhoto(this)">
+                <div class="bow-icon">🎀</div>
+                <img src="01.jpg" class="bow-photo" alt="Memory 1">
+            </div>
+            <!-- Bow 2 -->
+            <div class="bow-card" onclick="revealPhoto(this)">
+                <div class="bow-icon">🎀</div>
+                <img src="02.jpg" class="bow-photo" alt="Memory 2">
+            </div>
+            <!-- Bow 3 -->
+            <div class="bow-card" onclick="revealPhoto(this)">
+                <div class="bow-icon">🎀</div>
+                <img src="03.jpg" class="bow-photo" alt="Memory 3">
+            </div>
+            <!-- Bow 4 -->
+            <div class="bow-card" onclick="revealPhoto(this)">
+                <div class="bow-icon">🎀</div>
+                <img src="04.jpg" class="bow-photo" alt="Memory 4">
+            </div>
+        </div>
+
+        <div id="next-btn-container">
+            <button class="magic-btn" onclick="goToPage('page3')">
+                Read my letter 💌
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 3: Letter & Big Heart -->
+    <div id="page3" class="page hidden">
+        <div class="letter-container relative z-10">
+            <h2 class="title-font text-4xl text-pink-500 mb-6 border-b-2 border-pink-200 pb-2 inline-block">
+                Dear Papa ji,
+            </h2>
+            <p class="title-font text-2xl md:text-3xl text-gray-700 leading-relaxed mb-6">
+                Happy father's day papa ji 💗 app bhout pyare aur acchi hai or thank you 😊 mera itna support karne ke liye hum paka clat clear kar ka appko kush kar dagi 🫶🏻✨
+            </p>
+            
+            <div class="heart-mask">
+                <img src="01.jpg" alt="Papa and Me">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Floating Hearts Logic ---
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartEmojis = ['💖', '💕', '💗', '💓', '❤️', '✨', '🎀'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bubble');
+            
+            // Randomly select emoji
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            // Random horizontal position
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Random animation duration between 5s and 10s
+            const duration = Math.random() * 5 + 5;
+            heart.style.animationDuration = duration + 's';
+            
+            // Random size
+            const size = Math.random() * 20 + 15;
+            heart.style.fontSize = size + 'px';
+            
+            heartsContainer.appendChild(heart);
+            
+            // Remove element after animation finishes
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Create a new heart every 400 milliseconds
+        setInterval(createHeart, 400);
+        
+        // Initial hearts on load
+        for(let i=0; i<10; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+
+        // --- Page Navigation Logic ---
+        function goToPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                page.classList.add('hidden');
+            });
+            
+            // Show target page
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.remove('hidden');
+            // Small delay to allow transform to reset before adding active class for smooth transition
+            setTimeout(() => {
+                targetPage.classList.add('active');
+            }, 50);
+        }
+
+        // --- Photo Reveal Logic ---
+        let revealedCount = 0;
+        
+        function revealPhoto(element) {
+            if (!element.classList.contains('revealed')) {
+                element.classList.add('revealed');
+                revealedCount++;
+                
+                // Show next button immediately after the first click
+                if (revealedCount >= 1) {
+                    document.getElementById('next-btn-container').classList.add('show');
+                }
+            }
+        }
+    </script>
+</body>
+</html>gy
